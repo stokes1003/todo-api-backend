@@ -30,10 +30,10 @@ router.post("/", validateTask, async (req, res) => {
       },
     });
 
-    res.status(201).json(task);
+    return res.status(201).json(task);
   } catch (error) {
     console.error("Error creating task:", error);
-    res.status(500).json({ error: "Failed to create task" });
+    return res.status(500).json({ error: "Failed to create task" });
   }
 });
 
@@ -52,16 +52,16 @@ router.put("/:id", validateTask, async (req, res) => {
       },
     });
 
-    res.json(task);
+    return res.json(task);
   } catch (error) {
     console.error("Error updating task:", error);
     if (
       error instanceof Error &&
       error.message.includes("Record to update not found")
     ) {
-      res.status(404).json({ error: "Task not found" });
+      return res.status(404).json({ error: "Task not found" });
     } else {
-      res.status(500).json({ error: "Failed to update task" });
+      return res.status(500).json({ error: "Failed to update task" });
     }
   }
 });
@@ -75,16 +75,16 @@ router.delete("/:id", async (req, res) => {
       where: { id },
     });
 
-    res.status(204).send();
+    return res.status(204).send();
   } catch (error) {
     console.error("Error deleting task:", error);
     if (
       error instanceof Error &&
       error.message.includes("Record to delete does not exist")
     ) {
-      res.status(404).json({ error: "Task not found" });
+      return res.status(404).json({ error: "Task not found" });
     } else {
-      res.status(500).json({ error: "Failed to delete task" });
+      return res.status(500).json({ error: "Failed to delete task" });
     }
   }
 });
@@ -109,10 +109,10 @@ router.patch("/:id/toggle", async (req, res) => {
       },
     });
 
-    res.json(task);
+    return res.json(task);
   } catch (error) {
     console.error("Error toggling task:", error);
-    res.status(500).json({ error: "Failed to toggle task" });
+    return res.status(500).json({ error: "Failed to toggle task" });
   }
 });
 

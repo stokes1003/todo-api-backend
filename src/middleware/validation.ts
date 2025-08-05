@@ -15,7 +15,7 @@ export const validateTask = (
   req: Request,
   res: Response,
   next: NextFunction
-) => {
+): Response | void => {
   const { title, color } = req.body;
 
   // Validate title
